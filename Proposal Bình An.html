@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal Bình An</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a competition-grade marketing proposal, loud, dense, tidy
+   IDEA a product-launch lookbook printed in the extinguisher's own language: signal-red body, white instruction label, pin and gauge
+   PICTURE five original "Bình An" skins standing on a stage across the red hero; every product card redraws the same bottle
+   COLOUR signal red fields, warm paper ground, cobalt accent, sun yellow for pins and highlights
+   TYPE Anton for display, Be Vietnam Pro for text (both carry Vietnamese diacritics)
+   LAYOUT name + pitch + figures across the top of the red band, lineup full width beneath; alternating paper / red / ink bands; single column under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#FFF4E8,#150C09);--ink:light-dark(#1B0F0B,#FAEDE2);--card:light-dark(#FFFFFF,#22140F);--line:light-dark(#EBD7C4,#3D2820);--mute:light-dark(#6B5146,#CDB4A8);--red:#E8341C;--redt:light-dark(#C0230F,#FF7A62);--cob:light-dark(#2433E6,#9AA4FF);--sun:#FFC233;--deep:light-dark(#1B0F0B,#0A0504);--tint:light-dark(#FFE6D6,#2B1712)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,"Be Vietnam Pro",Impact,sans-serif;font-weight:400;line-height:1.16;letter-spacing:-.005em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,52px);max-width:22ch}
+h3{font-size:18px;line-height:1.3;font-weight:800;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--cob)}
+img,svg{max-width:100%}
+.band{padding:clamp(40px,5vw,84px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;max-width:62ch;margin-top:14px}
+.kick{font-weight:700;font-size:15px;color:var(--redt);margin:0 0 10px}
+.src{font-size:13px;color:var(--mute);margin-top:10px;max-width:none}
+.src a{color:inherit}
+.nw{white-space:nowrap}
+.redband{background:var(--red);color:#FFF8F1}
+.redband .kick{color:#FFE0A3}
+.redband .src{color:#FFE3D8}
+.redband a{color:#FFF}
+.ink{background:var(--deep);color:#FAEDE2}
+.ink .kick{color:var(--sun)}
+.ink .src{color:#CDB4A8}
+.ink a{color:#FFD27A}
+.tintb{background:var(--tint)}
+.nav{background:var(--deep);color:#FAEDE2;z-index:9}
+.nav .scroll{display:flex;gap:2px;overflow-x:auto;padding:6px max(4vw,12px);scrollbar-width:thin}
+.nav a{flex:none;color:inherit;text-decoration:none;padding:10px 12px;border-radius:999px;font-size:14px;font-weight:600}
+.nav a:hover,.nav a:focus-visible{background:var(--red);outline:none}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+.g2,.g3,.g4,.g5{display:grid;gap:18px;margin-top:26px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:6px 0 0;padding-left:18px}
+.card li{margin:4px 0}
+.hl{background:var(--cob);color:#fff;border-color:transparent}
+.hl a{color:#fff}
+.hr{background:var(--red);color:#fff;border-color:transparent}
+.stat b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(36px,4.6vw,58px);line-height:1}
+.stat span{display:block;font-size:15px;margin-top:6px}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--redt);margin:0 6px 6px 0}
+.redband .pill,.ink .pill{background:rgba(255,255,255,.14);color:#fff}
+.card .pill{background:var(--tint);color:var(--redt)}
+.card a{color:var(--cob)}
+.hl a,.hr a{color:#fff}
+/* hero */
+.hero{padding-bottom:0}
+.htop{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.brand{font-size:clamp(68px,12vw,168px);line-height:1.08;letter-spacing:-.01em;padding-top:.08em}
+.tag{font-size:clamp(20px,2.3vw,28px);font-weight:800;margin:14px 0 0;max-width:24ch;line-height:1.25}
+.hfig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hfig .stat b{font-size:clamp(34px,4vw,52px)}
+.hfig .stat span{font-size:14px}
+.hpitch{font-size:17px;margin:0 0 18px}
+.stage{margin-top:22px}
+.stage svg{display:block;width:100%;height:auto}
+.names{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;padding:6px 0 26px;font-family:Anton,Impact,sans-serif;font-size:clamp(14px,2vw,24px);letter-spacing:.02em}
+.names small{display:block;font:500 13px/1.3 "Be Vietnam Pro",sans-serif;opacity:.9}
+@media (prefers-reduced-motion:no-preference){.bob{animation:bob 4.2s ease-in-out infinite}}
+@keyframes bob{50%{transform:translateY(-9px)}}
+/* chain */
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:30px;position:relative}
+.chain::before{content:"";position:absolute;left:6%;right:6%;top:34px;height:12px;border-radius:12px;background:linear-gradient(90deg,var(--sun),#fff 50%,var(--sun))}
+.stn{position:relative;padding:0 14px}
+.dot{width:80px;height:80px;border-radius:50%;background:#FFF8F1;color:var(--red);display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:15px;margin:0 auto 16px;border:8px solid var(--sun);position:relative}
+.stn h3{text-align:center;font-size:22px}
+.stn .card{margin-top:10px}
+/* bars */
+.row{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) auto;gap:12px;align-items:center;margin:10px 0}
+.row .lab{font-size:15px;line-height:1.3}
+.bar{height:26px;background:color-mix(in srgb,var(--red) 16%,transparent);border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:7px}
+.bar.c i{background:var(--cob)}
+.row .v{text-align:right;white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}
+/* tables */
+.tw{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:14px;background:var(--tint)}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* quadrant */
+.quad{display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:10px;margin-top:24px}
+.ya{grid-row:1/3;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-weight:700;font-size:14px;color:var(--mute)}
+.xa{grid-column:2/4;text-align:center;font-weight:700;font-size:14px;color:var(--mute)}
+.q{border-radius:16px;padding:16px;min-height:150px;background:var(--card);border:1px solid var(--line)}
+.q h3{font-size:15px}
+.q.us{background:var(--cob);color:#fff;border:3px dashed #fff}
+/* products */
+.prod svg{display:block;width:100%;height:290px;background:radial-gradient(ellipse at 50% 85%,color-mix(in srgb,var(--red) 22%,transparent),transparent 65%);border-radius:14px}
+.price{font-weight:800;color:var(--redt);white-space:nowrap}
+.rules{counter-reset:r;list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rules li{background:rgba(255,255,255,.1);border-radius:14px;padding:16px 16px 16px 64px;position:relative}
+.rules li::before{counter-increment:r;content:counter(r);position:absolute;left:14px;top:12px;width:38px;height:38px;border-radius:50%;background:#FFF8F1;color:var(--red);display:grid;place-items:center;font:400 20px Anton,Impact,sans-serif}
+/* insight */
+.ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:22px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.ins>div{padding:20px;background:var(--card);color:var(--ink)}
+.ins>div+div{border-left:1px solid var(--line)}
+.ins h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px}
+.quote{font-family:Anton,Impact,sans-serif;font-size:clamp(26px,3.4vw,42px);line-height:1.15;margin:22px 0 0;max-width:30ch}
+.ft{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:stretch;margin-top:24px}
+.ft .arrow{display:grid;place-items:center;font:400 44px Anton,Impact,sans-serif;color:var(--red)}
+.from{opacity:.92}
+.from .big,.to .big{font-family:Anton,Impact,sans-serif;font-size:clamp(24px,2.8vw,34px);line-height:1.15;margin:4px 0 10px}
+.from .big s{text-decoration-thickness:3px;text-decoration-color:var(--red)}
+/* big idea */
+.bigidea{font-size:clamp(64px,11vw,150px);line-height:.95;margin:10px 0 8px}
+/* timeline */
+.tl{display:grid;gap:14px;margin-top:24px}
+.ph{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,1fr);gap:18px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px 20px;border-left:10px solid var(--red)}
+.ph.b{border-left-color:var(--cob)}
+.ph.y{border-left-color:var(--sun)}
+.ph h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;line-height:1.15}
+.when{font-weight:800;color:var(--redt);white-space:nowrap}
+.gate{font-size:14px;background:var(--tint);border-radius:10px;padding:8px 10px;margin-top:8px}
+/* org */
+.org{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.ceo{max-width:520px;margin:24px auto 0;text-align:center}
+.org .card h3{color:var(--redt)}
+.hc{font-size:13px;font-weight:700;color:var(--mute);margin-top:8px}
+/* board */
+.vote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.score{font-family:Anton,Impact,sans-serif;font-size:56px;line-height:1}
+.chk{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.chk li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.st{font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.st.ok{background:#1F9D55;color:#fff}
+.st.go{background:var(--sun);color:#1B0F0B}
+.srcs{columns:2;column-gap:36px;margin-top:20px;font-size:14px}
+.srcs li{break-inside:avoid;margin:0 0 8px}
+footer{padding:36px max(5vw,16px);background:var(--deep);color:#CDB4A8;font-size:14px}
+footer b{color:#FAEDE2}
+@media(max-width:1000px){.org{grid-template-columns:repeat(2,minmax(0,1fr))}.g5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.htop{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.ph{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ph>div:first-child{grid-column:1/3}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.srcs{columns:1}}
+@media(max-width:600px){.g2,.g3,.g4,.g5,.org,.vote,.rules,.ins{grid-template-columns:minmax(0,1fr)}.ins>div+div{border-left:0;border-top:1px solid var(--line)}.chain{grid-template-columns:minmax(0,1fr);gap:26px}.chain::before{display:none}.ft{grid-template-columns:minmax(0,1fr)}.ft .arrow{transform:rotate(90deg);font-size:34px}.ph{grid-template-columns:minmax(0,1fr)}.ph>div:first-child{grid-column:auto}.hfig{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.quad{grid-template-columns:1.6em minmax(0,1fr) minmax(0,1fr)}.q{min-height:0;padding:12px;font-size:14px}.row{grid-template-columns:minmax(0,1fr) auto}.row .bar{grid-column:1/3;grid-row:2}table{font-size:13px}th,td{padding:7px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 8px;padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:700;color:var(--mute)}.stack td:empty{display:none}.stack td.n{text-align:left}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band redband hero" id="top">
+ <div class="wrap">
+  <div class="htop">
+   <div>
+    <p class="kick">Proposal ý tưởng kinh doanh · bản trình bày 11/2026</p>
+    <h1 class="brand">BÌNH AN</h1>
+    <p class="tag">Món decor duy nhất trong phòng biết cứu người.</p>
+   </div>
+   <div>
+    <p class="hpitch">Thương hiệu bình chữa cháy "mặc áo": ruột bình là bình có giấy phép của nhà sản xuất, bên ngoài là thiết kế đủ đẹp để trưng ngay giữa phòng, nên lúc cần luôn nằm trong tầm tay. Bắt đầu với người trẻ ở trọ, mở rộng sang gia đình, người cao tuổi rồi B2B.</p>
+    <div class="hfig">
+     <div class="stat"><b>&gt;91%</b><span>hộ gia đình đã có bình chữa cháy xách tay (C07, 12/2025, số tự báo cáo)</span></div>
+     <div class="stat"><b>3/4</b><span>bình được giám định ở vụ chung cư mini Khương Hạ chưa hề được sử dụng</span></div>
+     <div class="stat"><b>0</b><span>thương hiệu bình chữa cháy decor tại Việt Nam mà nhóm nghiên cứu tìm thấy</span></div>
+    </div>
+   </div>
+  </div>
+  <div class="stage" aria-label="Năm mẫu vỏ Bình An MINI dành cho người trẻ"><svg id="lineup" viewBox="0 0 1100 470" role="img" aria-label="Bình MECHA, DOLLY, RACER, LUXE và TICK đứng trên sân khấu"></svg></div>
+  <div class="names"><div>MECHA<small>robot tự sáng tạo</small></div><div>DOLLY<small>búp bê coquette</small></div><div>RACER<small>xe đua</small></div><div>LUXE<small>xích vàng, vân đá</small></div><div>TICK<small>đồng hồ đeo tay</small></div></div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Mục lục"><div class="scroll">
+ <a href="#tom-tat">Tóm tắt</a><a href="#chuoi-gia-tri">Chuỗi giá trị</a><a href="#thi-truong">Thị trường</a><a href="#phap-ly">Pháp lý</a><a href="#doi-thu">Đối thủ</a><a href="#phan-khuc">Phân khúc</a><a href="#muc-tieu">Chọn mục tiêu</a><a href="#insight">Insight</a><a href="#chien-luoc">Chiến lược</a><a href="#thiet-ke">Thiết kế</a><a href="#jtbd">JTBD</a><a href="#big-idea">Big idea</a><a href="#trien-khai">Triển khai</a><a href="#imc">IMC</a><a href="#kpi">KPI &amp; ngân sách</a><a href="#phong-ban">Phòng ban</a><a href="#tuong-lai">Tương lai</a><a href="#hoi-dong">Hội đồng</a><a href="#nguon">Nguồn</a>
+</div></nav>
+
+<main>
+
+<section class="band" id="tom-tat"><div class="wrap">
+ <p class="kick">Tóm tắt điều hành</p>
+ <h2>Hầu hết nhà đã có bình. Vấn đề là bình bị giấu đi.</h2>
+ <p class="lead">Theo Cục Cảnh sát PCCC và CNCH, hơn 91% hộ gia đình đã trang bị bình chữa cháy xách tay. Nhưng bình đỏ phổ thông xấu, nặng, bị cất vào gầm cầu thang, hết hạn không ai nhớ. Bình An không bán "lần mua đầu tiên" — Bình An bán chiếc bình thứ hai đặt ngay trong phòng ngủ, phòng trọ, cạnh bếp, cạnh bàn thờ: đẹp để trưng, nên luôn sẵn để cứu.</p>
+ <div class="g4">
+  <div class="card"><h3>Sản phẩm</h3><p>Bình 1–2 kg có giấy phép lưu thông của nhà sản xuất đối tác, khoác "áo" thiết kế tháo lắp được. Không đổi lõi, chỉ đổi áo. Kèm giá treo, hộp quà và dịch vụ nhắc hạn Care+.</p></div>
+  <div class="card"><h3>Khách hàng đầu tiên</h3><p>Người trẻ 18–24 ở trọ tại Hà Nội — và người trả tiền thường là bố mẹ. Giai đoạn 2 mở sang con cái mua cho bố mẹ, ông bà (dòng CARE) và gia đình trung niên (HOME).</p></div>
+  <div class="card"><h3>Big idea</h3><p><b>ĐỂ RA, ĐỪNG CẤT.</b> Một chiến dịch biến bình chữa cháy từ thứ phải giấu thành thứ muốn khoe, đỉnh điểm vào Ngày toàn dân PCCC 4/10/2027.</p></div>
+  <div class="card"><h3>Lộ trình</h3><p>Kiểm chứng (12/2026–3/2027) → ra mắt mềm (4/2027) → bùng nổ mùa nhập trọ và 4/10 → Tết 2028 → B2B từ 3/2028: chủ trọ, café, homestay, quà tặng doanh nghiệp, bảo hiểm.</p></div>
+ </div>
+ <div class="g3">
+  <div class="card hr stat"><b>~1,2 tỷ đ</b><span>ngân sách IMC đề xuất cho 11 tháng đầu (4/2027–2/2028), cần CFO kiểm chứng</span></div>
+  <div class="card hl stat"><b>500 đơn</b><span>đặt trước có trả tiền — cổng go/no-go trước khi đặt hàng lớn</span></div>
+  <div class="card stat"><b>FUND IF</b><span>hội đồng founder-board 3/3 phiếu "đầu tư có điều kiện", điểm trung bình 4,3/10</span></div>
+ </div>
+</div></section>
+
+<section class="band redband" id="chuoi-gia-tri"><div class="wrap">
+ <p class="kick">Mô hình kinh doanh theo chuỗi giá trị</p>
+ <h2>Upstream mua lõi an toàn, midstream làm thương hiệu, downstream bán cả vòng đời.</h2>
+ <div class="chain">
+  <div class="stn"><div class="dot">UP</div><h3>Upstream · nguồn cung</h3>
+   <div class="card"><ul>
+    <li><b>Ruột bình:</b> hợp tác OEM với nhà sản xuất/nhập khẩu có giấy phép lưu thông (bột ABC 1–2 kg). Mẫu thân không đỏ phải được đăng ký như một model riêng bởi đơn vị giữ giấy phép — không tự sơn lại.</li>
+    <li><b>Vật liệu "áo":</b> silicone, vải canvas, da PU, gỗ keo/tràm từ làng nghề, in UV; hộp giấy tái chế.</li>
+    <li><b>Thiết kế &amp; IP:</b> studio nội bộ + họa sĩ Việt; đăng ký nhãn hiệu, kiểu dáng công nghiệp; chỉ dùng nhân vật tự sáng tạo hoặc có license.</li>
+    <li><b>Thử nghiệm:</b> test người dùng lần đầu, kiểm tra nhãn hướng dẫn không bị che.</li>
+   </ul></div></div>
+  <div class="stn"><div class="dot">MID</div><h3>Midstream · thương hiệu</h3>
+   <div class="card"><ul>
+    <li><b>Phát triển sản phẩm:</b> dòng MINI (Gen Z), HOME, CARE, GO; drop skin theo mùa.</li>
+    <li><b>Hoàn thiện:</b> lắp áo, đóng hộp, gắn QR "hộ chiếu bình" (lô, ngày sản xuất, hạn kiểm tra, video 30 giây).</li>
+    <li><b>QC từng lô:</b> đồng hồ áp suất, chốt, niêm phong, nhãn mặt trước.</li>
+    <li><b>Kho &amp; kitting:</b> Hộp Nhập Trọ, Hộp Tân Gia, Hộp Báo Hiếu.</li>
+    <li><b>Nội dung:</b> hình ảnh, video hướng dẫn, cộng đồng.</li>
+   </ul></div></div>
+  <div class="stn"><div class="dot">DOWN</div><h3>Downstream · thị trường</h3>
+   <div class="card"><ul>
+    <li><b>Kênh B2C:</b> TikTok Shop, Shopee Mall, website + Zalo OA, pop-up ở trường đại học, cửa hàng quà tặng/concept store.</li>
+    <li><b>Hậu mãi Care+:</b> nhắc kiểm tra định kỳ qua Zalo, kiểm tra năm, đổi bình ưu đãi, thu hồi bình cũ.</li>
+    <li><b>Kênh B2B (giai đoạn 2):</b> chủ trọ, café/homestay, quà tặng doanh nghiệp, chủ đầu tư, đại lý ô tô, bảo hiểm.</li>
+    <li><b>Dữ liệu ngược:</b> phản hồi khách quay về thiết kế và nguồn cung.</li>
+   </ul></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="thi-truong"><div class="wrap">
+ <p class="kick">Market research · số liệu từ cơ quan chính thức</p>
+ <h2>Cháy nhà vẫn xảy ra mỗi ngày, chủ yếu vì điện và vào ban đêm.</h2>
+ <div class="g2">
+  <div class="card">
+   <h3>Số vụ cháy toàn quốc</h3>
+   <div class="row"><span class="lab">2023 · C07</span><div class="bar"><i style="width:87.7%"></i></div><span class="v">3.440 vụ · 146 người chết</span></div>
+   <div class="row"><span class="lab">10/2023–9/2024 · Chính phủ</span><div class="bar"><i style="width:100%"></i></div><span class="v">3.922 vụ · 103 người chết</span></div>
+   <div class="row"><span class="lab">2025 · C07</span><div class="bar"><i style="width:78%"></i></div><span class="v">3.060 vụ · 90 người chết</span></div>
+   <div class="row"><span class="lab">6 tháng đầu 2026 · C07</span><div class="bar"><i style="width:38.3%"></i></div><span class="v">1.502 vụ · 49 người chết</span></div>
+   <p class="src">Thiệt hại tài sản 2025 khoảng 786,8 tỷ đồng. Số người chết giảm sau Khương Hạ và Luật PCCC 2024, nhưng số vụ cháy vẫn đứng ở mức 3.000–4.000 vụ/năm. Nguồn: C07 qua Báo Pháp luật VN (5/1/2024), báo cáo Chính phủ gửi Quốc hội qua SGGP (17/10/2024), Báo Đại biểu Nhân dân (17/12/2025).</p>
+  </div>
+  <div class="card">
+   <h3>Nhà ở là nơi cháy nhiều nhất</h3>
+   <div class="row"><span class="lab">Tỷ trọng vụ cháy tại nhà ở (10/2023–9/2024)</span><div class="bar"><i style="width:41.8%"></i></div><span class="v">41,8%</span></div>
+   <div class="row"><span class="lab">Tỷ trọng tại nhà ở (6T/2025)</span><div class="bar"><i style="width:36.3%"></i></div><span class="v">36,3%</span></div>
+   <div class="row"><span class="lab">Do sự cố điện (2023, vụ đã rõ nguyên nhân)</span><div class="bar c"><i style="width:58.6%"></i></div><span class="v">58,6%</span></div>
+   <div class="row"><span class="lab">Do sự cố điện (6T/2026)</span><div class="bar c"><i style="width:76%"></i></div><span class="v">~76%</span></div>
+   <p class="src">C07 cho biết cháy nhà ở xảy ra "chủ yếu ban đêm". Tết Ất Tỵ 2025: 153 vụ cháy trong 9 ngày nghỉ, 71 vụ tại nhà dân (LSVN).</p>
+  </div>
+ </div>
+ <div class="g3">
+  <div class="card stat"><b>&gt;91%</b><span>hộ gia đình đã trang bị bình chữa cháy xách tay — số liệu tổng kết năm 2025 của C07, không công bố phương pháp, chưa có khảo sát độc lập xác nhận.</span></div>
+  <div class="card stat"><b>620.938</b><span>hộ ở Hà Nội có bình vào 8/2023, ngay trước vụ Khương Hạ. Đến 7/2024, Giám đốc Công an Hà Nội cho biết hơn 1,4 triệu hộ đã có bình.</span></div>
+  <div class="card stat"><b>56 · 14</b><span>người chết ở chung cư mini Khương Hạ (9/2023) và nhà trọ Trung Kính (5/2024) — cả hai khởi phát từ xe máy/xe điện, vào ban đêm.</span></div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <h3>So sánh quốc tế: có bình chưa chắc đã dùng được bình</h3>
+  <div class="row"><span class="lab">Anh · hộ có bình (2016–17)</span><div class="bar"><i style="width:17%"></i></div><span class="v">17%</span></div>
+  <div class="row"><span class="lab">Anh · hộ có báo khói (2016–17)</span><div class="bar c"><i style="width:95%"></i></div><span class="v">95%</span></div>
+  <div class="row"><span class="lab">Mỹ · người lớn có bình ở nhà (2021)</span><div class="bar"><i style="width:66%"></i></div><span class="v">66%</span></div>
+  <div class="row"><span class="lab">Mỹ · chắc chắn biết cách dùng (2021)</span><div class="bar c"><i style="width:59%"></i></div><span class="v">59%</span></div>
+  <div class="row"><span class="lab">Nhật · người ≥65 tuổi trong số chết do cháy nhà (2024)</span><div class="bar"><i style="width:75.6%"></i></div><span class="v">75,6%</span></div>
+  <p class="src">Hàn Quốc bắt buộc bình chữa cháy và đầu báo trong nhà ở thường từ 2/2017; dữ liệu tỉnh Gyeonggi 2014–2023: vụ cháy có dùng bình có tỷ lệ tử vong 0,81%, không dùng bình là 2,31%. Ở Mỹ, người ≥65 tuổi có nguy cơ chết do cháy cao gấp 2,5 lần dân số chung (USFA, 2023). Nguồn: English Housing Survey (MHCLG), Consumer Reports/NORC (tháng 3/2021, không phải số liệu chính phủ), Sách trắng FDMA 2025, Metro Seoul dẫn Sở PCCC Gyeonggi.</p>
+ </div>
+ <div class="card hl" style="margin-top:18px">
+  <h3>Kết luận cho kinh doanh</h3>
+  <p>Thị trường "mua lần đầu" đã gần bão hòa về con số. Cơ hội thật nằm ở ba chỗ: (1) bình thứ hai đặt đúng chỗ — trong phòng ngủ, phòng trọ, cạnh bếp; (2) bình thay mới khi bình đỏ mua đợt vận động 2023–2025 hết hạn; (3) bình làm quà. Thị trường thiết bị PCCC Việt Nam được Ken Research ước khoảng 1,1 tỷ USD (năm cơ sở 2024, báo cáo thương mại); thị trường bình chữa cháy toàn cầu khoảng 10 tỷ USD năm 2023 theo Global Market Insights (ước tính thương mại).</p>
+ </div>
+</div></section>
+
+<section class="band ink" id="phap-ly"><div class="wrap">
+ <p class="kick">Điều kiện bắt buộc trước khi thiết kế</p>
+ <h2>Được phép đổi màu thân bình, nhưng không được tự "độ" bình.</h2>
+ <div class="g3">
+  <div class="card"><h3>Màu sắc</h3><p>TCVN 7026:2013 (điều 10.1) ghi thân bình "nên là màu đỏ" — là khuyến nghị, không bắt buộc. Nhóm nghiên cứu chưa thấy quy định màu trong QCVN 03:2023/BCA. TCVN 7026:2025 đã thay bản 2013 — cần đọc lại điều khoản màu trước khi chốt thiết kế.</p></div>
+  <div class="card"><h3>Nhãn hướng dẫn</h3><p>Hướng dẫn sử dụng phải quay ra mặt trước, trong cung tối đa 120° của thân bình, diện tích tối thiểu 75 cm² (50 cm² với bình nhỏ), có tiêu đề "HƯỚNG DẪN", hình minh họa đánh số và ký hiệu loại đám cháy ngay bên dưới. Không được có thứ gì làm phân tán sự chú ý khỏi hướng dẫn.</p></div>
+  <div class="card"><h3>Giấy phép lưu thông</h3><p>Nghị định 105/2025 (Phụ lục V) đưa "bình chữa cháy các loại" vào danh mục phải có giấy phép trước khi ra thị trường; từ 1/7/2026 chế độ tem kiểm định cũ chấm dứt. Nghị định 347/2026 sẽ chuyển sang kê khai trực tuyến khi luật PCCC sửa đổi có hiệu lực — đến 18/11/2026 luật này vẫn chờ Quốc hội biểu quyết.</p></div>
+ </div>
+ <div class="g2">
+  <div class="card"><h3>Mức phạt cần biết (Nghị định 106/2025)</h3>
+   <div class="tw" style="margin-top:8px"><table class="stack"><thead><tr><th>Vi phạm</th><th>Mức phạt cá nhân</th></tr></thead><tbody>
+    <tr><td>Bán phương tiện PCCC không có giấy phép theo quy định</td><td class="n">40–50 triệu đ + thu hồi</td></tr>
+    <tr><td>Không bảo dưỡng bình chữa cháy</td><td class="n">3–5 triệu đ</td></tr>
+    <tr><td>Không trang bị bình ở nơi bắt buộc</td><td class="n">3–5 triệu đ</td></tr>
+   </tbody></table></div>
+   <p class="src">Tổ chức bị phạt gấp đôi. Một số chi tiết lấy từ bản tóm tắt của luatvietnam.vn, hethongphapluat.vn do cổng Bộ Công an không truy cập được — cần luật sư đối chiếu văn bản gốc.</p></div>
+  <div class="card"><h3>Luật PCCC và CNCH 2024 (55/2024/QH15, hiệu lực 1/7/2025)</h3><p>Điều 20: mọi nhà ở phải có phương tiện PCCC "phù hợp với khả năng, điều kiện thực tế". Bình chữa cháy là bắt buộc với nhà ở tại thành phố trực thuộc trung ương nằm trong khu vực thành phố công bố là thiếu đường cho xe chữa cháy hoặc thiếu nguồn nước; lộ trình do Nghị định 105/2025 quy định.</p><p><b>Hệ quả cho Bình An:</b> làm việc với đơn vị giữ giấy phép ngay từ giai đoạn 0; mọi "áo" phải chừa trọn nhãn, đồng hồ áp suất, chốt và niêm phong, ký hiệu và mã giấy phép/truy xuất.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="doi-thu"><div class="wrap">
+ <p class="kick">Competitive analysis</p>
+ <h2>Việt Nam chưa ai làm. Nhật, Hàn, châu Âu đã chứng minh có người mua.</h2>
+ <div class="g2">
+  <div class="card"><h3>Trong nước: một thị trường hàng phổ thông</h3>
+   <ul>
+    <li>Các thương hiệu/nhà phân phối thường gặp: Tomoken Việt Nam, Dragon/Vietlink, Yamato, Firestar, Dolphin (BCA), 83MEC (BQP), Vinafoam, Firestop — phần lớn bán cùng các model MFZ/MFZL/MT, màu đỏ.</li>
+    <li>Giá bán online 1–8 kg: khoảng 70.000–250.000 đ; cửa hàng từ khoảng 400.000 đ (SGGP, 30/1/2026). Lazada ngày 29/11/2026: bình mini ô tô 500 ml ~55.000 đ, mini 1 kg 175.000 đ, CO2 MT3 480.000 đ (giá người bán).</li>
+    <li>Vấn đề niềm tin: báo chí phản ánh hàng giả, tem kiểm định đáng ngờ khi mua online.</li>
+    <li>Sau Khương Hạ, một cửa hàng ở Hà Nội báo đơn tăng hơn 80%, bán 1.000 bình trong hai ngày (Nhân Dân, 9/2023).</li>
+    <li>Shark Tank Việt Nam: PiSafe (hệ thống báo cháy thông minh) nhận 250.000 USD cho 20% cổ phần — không phải bình chữa cháy.</li>
+   </ul>
+   <p class="src">Không tìm thấy thương hiệu hay người bán nào ở Việt Nam bán bình chữa cháy decor, dễ thương hoặc định vị quà tặng. Shopee và TikTok Shop chưa được rà trực tiếp.</p></div>
+  <div>
+   <div class="quad" aria-label="Bản đồ định vị định tính">
+    <div class="ya">Giá: phổ thông ↔ cao cấp</div>
+    <div class="q"><h3>Chức năng · cao cấp</h3><p>Element E50 (Mỹ, 89,95 USD), Firexo (Anh, 53 GBP)</p></div>
+    <div class="q"><h3>Decor · cao cấp</h3><p>Hatsuta CREATORS' MODEL (¥12.000), Morita Miyata +maffs (¥10.000), Solstickan (116,5 EUR), ZINIZ Saviore</p></div>
+    <div class="q"><h3>Chức năng · phổ thông</h3><p>Bình đỏ Việt Nam 70.000–400.000 đ, bình mini ô tô, First Alert Tundra (14,98 USD)</p></div>
+    <div class="q us"><h3>Decor · giá người trẻ mua được</h3><p><b>Khoảng trống → Bình An</b>: 349.000–690.000 đ (giả định, cần test)</p></div>
+    <div></div><div class="xa">Thuần chức năng ↔ decor / lifestyle</div>
+   </div>
+   <p class="src">Bản đồ định tính do nhóm xếp; giá theo nguồn bảng dưới, ngày xem khác nhau.</p>
+  </div>
+ </div>
+ <div class="tw"><table class="stack">
+  <thead><tr><th>Thương hiệu / sản phẩm</th><th>Nước</th><th>Ý tưởng thiết kế</th><th>Giá &amp; kênh</th><th>Bài học cho Bình An</th></tr></thead>
+  <tbody>
+   <tr><td><b>Hatsuta — bình Hello Kitty</b></td><td>Nhật</td><td>Bình gia dụng license Sanrio, khái niệm "魅せる防災" — phòng cháy để khoe (2/2014)</td><td>¥8.000 chưa thuế</td><td>Nhân vật có license là con đường hợp pháp để làm bình "dễ thương"</td></tr>
+   <tr><td><b>Hatsuta — CREATORS' MODEL</b></td><td>Nhật</td><td>10 mẫu của 3 nhà sáng tạo, nhắm phụ huynh 20–50 tuổi và người mua quà (5/2022)</td><td>¥12.000, web shop riêng</td><td>Collab nghệ sĩ + giữ phê duyệt quốc gia cho từng mẫu</td></tr>
+   <tr><td><b>Morita Miyata — +maffs</b></td><td>Nhật</td><td>Trắng/đen nhám, thẻ ghi hạn viết tay; Good Design Good Focus Award 2019</td><td>¥10.000 (2019)</td><td>Tối giản cho nhà đẹp; thẻ hạn là chi tiết niềm tin</td></tr>
+   <tr><td><b>Hatsuta — Casso, CALMIE</b></td><td>Nhật</td><td>Casso: 5 màu, vòng tay cầm dạ quang (iF 2007); CALMIE: thân nhựa trong suốt (iF)</td><td>—</td><td>Dạ quang giúp tìm bình trong bóng tối</td></tr>
+   <tr><td><b>ZINIZ — Saviore</b></td><td>Đài Loan</td><td>Vàng hồng, vàng, vân đá; gắn nam châm, nạp lại được; Red Dot Best of the Best 2017</td><td>Bán trực tiếp, mã KOL</td><td>Phong cách luxury + KOL code là kênh phù hợp</td></tr>
+   <tr><td><b>Solstickan Design Edition / Nordic Flame</b></td><td>Thụy Điển</td><td>Dòng "không màu đỏ", có CE, đổi bình miễn phí sau khi dùng</td><td>116,5 EUR (giảm từ 159,2)</td><td>Cam kết đổi bình sau sử dụng xóa nỗi sợ "dùng rồi mất tiền"</td></tr>
+   <tr><td><b>SafeLife (세이프라이프)</b></td><td>Hàn Quốc</td><td>Model nội thất Z15 vàng, H07/H15 treo tường; trưng bày ở hội chợ thiết kế 2024–25</td><td>Bản trắng 3,3 kg ~₩37.350</td><td>Ở Hàn, thị trường quà tân gia bình chữa cháy còn bỏ ngỏ</td></tr>
+   <tr><td><b>Firevase (Samsung Fire &amp; Marine × Cheil)</b></td><td>Hàn Quốc</td><td>Bình hoa thủy tinh, đập vỡ để dập lửa; tặng hơn 100.000 chiếc cuối 2018</td><td>Quà của hãng bảo hiểm</td><td>Bảo hiểm là kênh B2B tạo quy mô nhanh</td></tr>
+   <tr><td><b>First Alert Tundra · Element E50</b></td><td>Mỹ</td><td>Bình xịt aerosol gọn nhẹ; dạng que cho ô tô, gara</td><td>14,98 USD · 89,95 USD</td><td>Dạng nhỏ, nhẹ hợp người cao tuổi và xe</td></tr>
+   <tr><td><b>Elide Fire Ball</b> (bài học thất bại)</td><td>Thái Lan</td><td>Quả cầu tự kích hoạt khi gặp lửa</td><td>—</td><td>CPSC (Mỹ) khuyến cáo ngừng dùng 4/2024 vì không đạt thử nghiệm UL. Hình thức mới mà không có chứng nhận sẽ bị loại</td></tr>
+  </tbody></table></div>
+ <p class="src">Nhật Bản: quy định ≥25% bề mặt màu đỏ chỉ áp dụng cho bình dùng cho doanh nghiệp; bình gia dụng (住宅用) không bị ràng buộc màu — lý do bình decor phát triển được ở đó. Châu Âu (EN 3): thân bình chủ yếu màu đỏ; các brand design bán dòng "không đỏ" như thiết bị bổ sung.</p>
+</div></section>
+
+<section class="band tintb" id="phan-khuc"><div class="wrap">
+ <p class="kick">Segmentation</p>
+ <h2>Sáu nhóm khách, ba lý do mua: an toàn, đẹp, và tấm lòng.</h2>
+ <div class="tw"><table class="stack">
+  <thead><tr><th>Phân khúc</th><th>Quy mô (dữ liệu)</th><th>Họ cần gì</th><th>Sản phẩm</th><th>Giai đoạn</th></tr></thead>
+  <tbody>
+   <tr><td><b>Gen Z ở trọ / KTX</b> (18–24)</td><td>~2,53 triệu sinh viên đại học năm học 2025–26 (Bộ GD&amp;ĐT). KTX chỉ đáp ứng ~5–11% nhu cầu ở một số trường; ĐH Công nghiệp HN ~90% ở trọ (khảo sát 2020)</td><td>Phòng đẹp, thể hiện cá tính, chứng tỏ tự lập</td><td>MINI + skin, Hộp Nhập Trọ</td><td>1 — mục tiêu chính</td></tr>
+   <tr><td><b>Bố mẹ có con ở trọ</b> (người trả tiền)</td><td>Không có số riêng; đi cùng nhóm trên</td><td>Yên tâm khi con xa nhà</td><td>Hộp Nhập Trọ tặng con + Care+</td><td>1 — người trả tiền</td></tr>
+   <tr><td><b>Người trẻ đi làm ở thuê</b> (23–30)</td><td>Hà Nội kiểm tra 36.972 nhà trọ sau vụ Trung Kính; 16.479 cơ sở bị dừng hoạt động (7/2024)</td><td>Tự lo an toàn khi tòa nhà không đáng tin</td><td>MINI, LUXE, TICK</td><td>1 — mở rộng</td></tr>
+   <tr><td><b>Con cái mua cho bố mẹ, ông bà</b></td><td>14,2 triệu người 60+ (2024, ~14% dân số); 8,6% sống một mình, 19,4% chỉ sống với vợ/chồng (2018); Việt Nam thành xã hội già năm 2034</td><td>Báo hiếu thiết thực, yên tâm từ xa</td><td>CARE, Hộp Báo Hiếu</td><td>2</td></tr>
+   <tr><td><b>Gia đình trung niên chủ nhà</b> (30–55)</td><td>28,1 triệu hộ (4/2024), 89,7% ở nhà sở hữu; 624.300 ô tô đăng ký mới năm 2025 (+27%)</td><td>An toàn cho con nhỏ mà không làm xấu nội thất</td><td>HOME, GO, Hộp Tân Gia</td><td>2–3</td></tr>
+   <tr><td><b>Tổ chức (B2B)</b></td><td>42.813 nhà trọ/nhà nhiều căn hộ còn vi phạm chưa khắc phục (10/2023–9/2024); hơn 61.000 điểm chữa cháy công cộng (2025)</td><td>Tuân thủ + hình ảnh thương hiệu</td><td>Trọ Bình An, bình theo màu thương hiệu</td><td>4 — từ 3/2028</td></tr>
+  </tbody></table></div>
+ <p class="src">Nguồn: Bộ GD&amp;ĐT qua giaoduc.net.vn (2026); PLO (2024); Cục Thống kê — Điều tra dân số giữa kỳ 2024; ERIA "Ageing and Health in Viet Nam" (số liệu 2018); Tuổi Trẻ (27/1/2026) dẫn dự báo dân số NSO–UNFPA; VOV qua Vietbao (31/12/2025); báo cáo Chính phủ qua SGGP (17/10/2024).</p>
+</div></section>
+
+<section class="band" id="muc-tieu"><div class="wrap">
+ <p class="kick">Target selection</p>
+ <h2>Chọn một cặp: người trẻ ở trọ dùng, bố mẹ trả tiền.</h2>
+ <div class="tw"><table>
+  <thead><tr><th>Nhóm</th><th>Quy mô</th><th>Mức cần</th><th>Khả năng chi</th><th>Dễ tiếp cận</th><th>Hợp "decor"</th><th>Tổng /25</th></tr></thead>
+  <tbody>
+   <tr><td><b>Gen Z ở trọ + bố mẹ trả tiền</b></td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">5</td><td class="n">5</td><td class="n"><b>22</b></td></tr>
+   <tr><td>Con cái mua cho bố mẹ, ông bà</td><td class="n">4</td><td class="n">5</td><td class="n">4</td><td class="n">3</td><td class="n">3</td><td class="n">19</td></tr>
+   <tr><td>Gia đình trung niên chủ nhà</td><td class="n">5</td><td class="n">3</td><td class="n">4</td><td class="n">3</td><td class="n">4</td><td class="n">19</td></tr>
+   <tr><td>Người trẻ đi làm ở thuê</td><td class="n">3</td><td class="n">4</td><td class="n">3</td><td class="n">4</td><td class="n">4</td><td class="n">18</td></tr>
+   <tr><td>B2B chủ trọ, café, homestay</td><td class="n">3</td><td class="n">4</td><td class="n">4</td><td class="n">2</td><td class="n">3</td><td class="n">16</td></tr>
+  </tbody></table></div>
+ <p class="src">Chấm điểm định tính của nhóm dự án, cần kiểm chứng bằng khảo sát 300 sinh viên + 200 phụ huynh ở giai đoạn 0.</p>
+ <div class="g2">
+  <div class="card hr"><h3>Primary target: "Thế hệ Tự Lập"</h3><p>Sinh viên năm 1–3 và người mới đi làm, 18–24 tuổi, ở trọ hoặc KTX tại Hà Nội (sau đó TP.HCM). Lần đầu có "lãnh thổ riêng" 12–20 m², đang decor phòng, hay xem room tour, mua đồ sưu tầm. Người trả tiền: bản thân (đơn dưới 400.000 đ) hoặc bố mẹ (hộp quà nhập trọ).</p><p>Chân dung minh họa: Linh, 20 tuổi, sinh viên năm 2 ở trọ Cầu Giấy, đang săn kệ, đèn, sticker cho góc học tập; mẹ ở Nam Định hay nhắn "con rút sạc ra chưa?".</p></div>
+  <div class="card hl"><h3>Secondary (giai đoạn 2): "Người con ở xa"</h3><p>Người 25–40 tuổi sống ở thành phố, bố mẹ hoặc ông bà ở quê, mua CARE nhân dịp Vu Lan, Tết, sinh nhật. Họ mua cho người dùng là người cao tuổi — nên thiết kế phải nhẹ, chữ to, dễ dùng, và thông điệp là sự quan tâm chứ không phải nỗi sợ.</p><p>Sau đó là "Chủ nhà chỉn chu" (HOME, GO) và B2B.</p></div>
+ </div>
+</div></section>
+
+<section class="band redband" id="insight"><div class="wrap">
+ <p class="kick">Customer insight</p>
+ <h2>Món duy nhất trong phòng có thể cứu mình lại là món duy nhất mình muốn giấu đi.</h2>
+ <div class="ins">
+  <div><h3>Truth</h3><p>Phòng trọ là không gian riêng đầu tiên, và người trẻ chi thật cho decor và đồ sưu tầm: Labubu đạt 5,2 tỷ đồng doanh số online tại Việt Nam trong quý II/2024, gấp hơn 6 lần quý I (Metric qua VnExpress). Trong khi đó 13,9% sinh viên Hà Nội được khảo sát không biết sử dụng phương tiện PCCC, 52,8% ít có cơ hội thực hành (n=352, 2025). Bình của tòa nhà nằm ngoài hành lang, không ai biết hạn.</p></div>
+  <div><h3>Tension</h3><p>"Mình muốn phòng xinh, mà bình chữa cháy thì trông như đồ công trường — để trong phòng thì phá vibe, giấu đi thì lúc cần không kịp." Và: "Ra ở riêng là để chứng tỏ mình tự lo được, nhưng bố mẹ thì vẫn lo."</p></div>
+  <div><h3>Motivation</h3><p>Thể hiện cá tính qua món đồ mình chọn. Có "bằng chứng" là mình tự lập, chỉn chu. Được khoe góc phòng. Cho bố mẹ một lý do để bớt lo — mà không bị coi là con nít.</p></div>
+ </div>
+ <div class="g2">
+  <div class="card"><h3>Insight nhóm "Người con ở xa" (CARE)</h3><p><b>Truth:</b> người cao tuổi là nhóm dễ tử vong nhất khi cháy nhà (Nhật 2024: 75,6% số người chết do cháy nhà là người ≥65 tuổi); thắp hương, đốt vàng mã, nấu bếp là rủi ro hằng ngày, đặc biệt dịp Rằm tháng Bảy và Tết. <b>Tension:</b> "Mua bình đỏ 4 kg về thì bố mẹ không nhấc nổi, cất gầm cầu thang, lại bảo con dọa." <b>Motivation:</b> báo hiếu bằng một món dùng được thật, yên tâm khi ở xa.</p></div>
+  <div class="card"><h3>Insight nhóm "Chủ nhà chỉn chu" (HOME)</h3><p><b>Truth:</b> 89,7% hộ ở nhà sở hữu và đầu tư nội thất; hơn 91% hộ đã có bình, phần lớn là bình đỏ mua theo đợt vận động 2023–2025. <b>Tension:</b> "Nhà làm đẹp từng góc, cái bình chữa cháy là thứ duy nhất phải giấu." <b>Motivation:</b> an toàn cho con nhỏ, một ngôi nhà chỉn chu đến từng chi tiết.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="chien-luoc"><div class="wrap">
+ <p class="kick">Strategic approach</p>
+ <h2>Đổi vai bình chữa cháy: từ thủ tục cất góc thành món đồ ở tầm mắt.</h2>
+ <div class="ft">
+  <div class="card from"><p class="kick">From</p><p class="big"><s>Có bình cho đủ thủ tục</s></p><p>Bình đỏ 4–8 kg mua theo vận động, cất gầm cầu thang hoặc ngoài hành lang, không ai nhớ hạn, không ai từng thử. Mua một lần, quên cả đời.</p></div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="card hr to"><p class="kick" style="color:#FFE0A3">To</p><p class="big">Có bình để ở trong tầm mắt</p><p>Bình 1–2 kg đẹp đủ để đặt cạnh giường, bàn học, bếp, bàn thờ; khoác áo theo cá tính; có thương hiệu nhắc hạn và đổi bình. Đặt ở đâu nhìn thấy, ở đó cứu được.</p></div>
+ </div>
+ <h3 style="margin-top:34px;font-size:22px">Product renewal — làm mới sản phẩm, không đụng vào phần an toàn</h3>
+ <div class="g4">
+  <div class="card"><h3>Áo thay được</h3><p>Lớp vỏ silicone/vải/da PU ôm thân bình, chừa trọn mặt nhãn trước. Đổi áo theo mùa, theo mood, sưu tầm theo series.</p></div>
+  <div class="card"><h3>Kích cỡ cho phòng</h3><p>1 kg cho phòng trọ, ô tô; 2 kg cho phòng khách, bếp. Nhẹ hơn để người trẻ và người lớn tuổi cầm được.</p></div>
+  <div class="card"><h3>Bao bì như hộp sưu tầm</h3><p>Hộp kiểu blind-box/sneaker; mặt trong nắp in 4 bước sử dụng; thẻ "Hộ chiếu bình" ghi lô, ngày sản xuất, lịch kiểm tra; QR mở video 30 giây.</p></div>
+  <div class="card"><h3>Dịch vụ là sản phẩm</h3><p>Care+: nhắc kiểm tra qua Zalo, kiểm tra năm, đổi bình ưu đãi, thu bình cũ — học từ cam kết đổi bình của Solstickan và thẻ hạn của +maffs.</p></div>
+ </div>
+ <h3 style="margin-top:34px;font-size:22px">Strategic opportunities — "đa chức năng" mà vẫn an toàn</h3>
+ <div class="g3">
+  <div class="card"><h3>Decor + an toàn</h3><p>Món decor duy nhất có công năng cứu người: lý do để đặt bình giữa phòng chứ không phải trong góc.</p></div>
+  <div class="card"><h3>Dạ quang &amp; đèn</h3><p>Vòng dạ quang ở cổ bình để thấy trong bóng tối, khói; giá treo có đèn ngủ cảm biến là phụ kiện riêng — không gắn linh kiện điện vào thân bình chịu áp lực.</p></div>
+  <div class="card"><h3>Kệ &amp; giá treo</h3><p>Giá gỗ HOME kiêm kệ cây nhỏ; giá dán tường không khoan cho phòng trọ; bộ gá dưới ghế cho ô tô.</p></div>
+  <div class="card"><h3>Bộ kit nhập trọ</h3><p>Bình MINI + chăn chữa cháy + đèn pin + thẻ thoát hiểm: món quà bố mẹ mua cho con trong mùa nhập học.</p></div>
+  <div class="card"><h3>Sưu tầm &amp; collab</h3><p>Skin blind-box, drop giới hạn cùng họa sĩ Việt; nhân vật tự sáng tạo để giữ bản quyền và làm hào chắn thương hiệu.</p></div>
+  <div class="card"><h3>Kênh giáo dục</h3><p>Biến việc dạy dùng bình thành trải nghiệm: pop-up "Phòng Trọ 30 Giây", livestream với chuyên gia PCCC.</p></div>
+ </div>
+ <div class="g3">
+  <div class="card hl"><h3>Brand role</h3><p><b>Functional:</b> bình chữa cháy có giấy phép, đúng nhãn, đúng đồng hồ, có người nhắc hạn. <b>Emotional:</b> cho người trẻ cảm giác "mình tự lo được", cho người thân sự yên tâm.</p></div>
+  <div class="card"><h3>Reason to believe</h3><ul><li>Ruột bình của nhà sản xuất có giấy phép lưu thông</li><li>Nhãn hướng dẫn mặt trước không bao giờ bị che</li><li>Mọi mẫu qua test: người dùng lần đầu phun được trong 10 giây</li><li>QR hộ chiếu bình + Care+</li></ul></div>
+  <div class="card hr"><h3>Brand offer</h3><p>"Mua Bình An MINI, tặng 1 năm Care+: nhắc kiểm tra, hướng dẫn tận nơi qua video, đổi bình ưu đãi sau khi sử dụng."</p></div>
+ </div>
+</div></section>
+
+<section class="band ink" id="thiet-ke"><div class="wrap">
+ <p class="kick">Product design · bản vẽ concept gốc của dự án</p>
+ <h2>Cùng một lõi bình, tám chiếc áo cho tám kiểu người.</h2>
+ <p class="lead">Năm mẫu MINI cho Gen Z theo đúng các hướng founder đề xuất — búp bê, siêu nhân, ô tô, luxury chain, đồng hồ — vẽ lại thành nhân vật và họa tiết riêng của Bình An; cộng ba dòng cho gia đình, người cao tuổi và ô tô. Giá là giả định để đem đi test.</p>
+ <div class="g4" id="prods"></div>
+ <h3 style="margin-top:36px;font-size:22px">Sáu luật thiết kế không được phá</h3>
+ <ol class="rules">
+  <li><b>Không đổi lõi.</b> Thân bình, van, chốt, đồng hồ do nhà sản xuất có giấy phép làm; mẫu màu mới đăng ký như model riêng.</li>
+  <li><b>Mặt trước 120° luôn trống</b> cho nhãn "HƯỚNG DẪN" ≥75 cm² và ký hiệu loại đám cháy.</li>
+  <li><b>Chốt, vòi, đồng hồ áp suất không bị che</b>; áo không cần tháo khi sử dụng.</li>
+  <li><b>Dáng vẫn là bình chữa cháy.</b> Trang trí nằm ở màu, họa tiết, áo, giá treo — không biến hình thành búp bê thật hay đồng hồ thật.</li>
+  <li><b>Thấy được trong tối:</b> vòng dạ quang trên mọi mẫu.</li>
+  <li><b>Test 10 giây:</b> mẫu nào làm người dùng lần đầu lúng túng thì loại, dù đẹp đến đâu.</li>
+ </ol>
+ <div class="g2">
+  <div class="card"><h3>Moodboard để đi tìm trên Pinterest, TikTok, Threads</h3><p><span class="pill">designer fire extinguisher</span><span class="pill">coquette room decor</span><span class="pill">mecha figure</span><span class="pill">y2k chrome</span><span class="pill">quiet luxury</span><span class="pill">blind box display</span><span class="pill">japandi interior</span><span class="pill">phòng trọ decor</span></p><p>Bảng màu đang dùng: đỏ tín hiệu + xanh cobalt cho thương hiệu; pastel hồng (DOLLY), vàng đua (RACER), kem – vàng kim (LUXE), đen – nâu da (TICK), xanh sage/cát/đất nung (HOME), tím oải hương + xanh dạ quang (CARE).</p></div>
+  <div class="card"><h3>Tiền lệ thiết kế đã được kiểm chứng</h3><ul><li>Tối giản nhám trắng/đen: <a href="https://www.designboom.com/design/residential-fire-extinguisher-good-design-good-focus-award-11-09-2019/">+maffs</a></li><li>Vàng hồng, vân đá, gắn nam châm: <a href="https://www.red-dot.org/magazine/award-winning-design-and-its-makers-the-fire-extinguisher-saviore">ZINIZ Saviore</a></li><li>Vòng tay cầm dạ quang: <a href="https://ifdesign.com/winner-ranking/project/casso/29977">Casso</a></li><li>Thân trong suốt: <a href="https://ifdesign.com/en/winner-ranking/project/calmie/147419">CALMIE</a></li><li>Đồ vật ngụy trang an toàn: <a href="https://www.dezeen.com/?p=1323728">Firevase</a></li><li>Concept vàng nổi bật: <a href="https://www.yankodesign.com/2025/12/03/this-fire-extinguisher-might-actually-make-you-want-one-at-home/?noamp=mobile">HERE (Red Dot Concept 2025)</a></li></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="jtbd"><div class="wrap">
+ <p class="kick">Job to be done</p>
+ <h2>Khách không thuê một bình chữa cháy. Họ thuê sự yên tâm có thể trưng ra.</h2>
+ <div class="tw"><table class="stack">
+  <thead><tr><th>Get — ai</th><th>To — muốn đạt được</th><th>By — Bình An giúp bằng</th></tr></thead>
+  <tbody>
+   <tr><td>Sinh viên vừa ra ở trọ, đang decor phòng</td><td>Một món đồ nói lên mình là ai, và cảm giác mình tự lo được cho bản thân</td><td>Bình An MINI + skin theo cá tính + video 30 giây</td></tr>
+   <tr><td>Bố mẹ có con ở trọ xa nhà</td><td>Yên tâm con có thứ "canh lửa" trong phòng mà con không thấy bị quản</td><td>Hộp Nhập Trọ tặng con; Care+ gửi nhắc nhở cho cả bố mẹ</td></tr>
+   <tr><td>Người con ở xa, bố mẹ già ở quê</td><td>Báo hiếu bằng một món dùng được thật, đặt cạnh bếp và bàn thờ</td><td>Bình An CARE: nhẹ, chữ to, dạ quang, 4 bước in to; Hộp Báo Hiếu</td></tr>
+   <tr><td>Chủ nhà trung niên, nhà đẹp, có xe, con nhỏ</td><td>An toàn mà không phá nội thất</td><td>Bình An HOME trên giá gỗ kiêm kệ; Bình An GO cho ô tô</td></tr>
+   <tr><td>Chủ trọ, café, homestay (B2B)</td><td>Tuân thủ quy định và ghi điểm với khách thuê, khách ghé</td><td>Gói "Trọ Bình An", bình theo màu thương hiệu, Care+ cho từng phòng</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band redband" id="big-idea"><div class="wrap">
+ <p class="kick">Big idea</p>
+ <h1 class="bigidea">ĐỂ RA,<br>ĐỪNG CẤT.</h1>
+ <p class="lead">Bình chữa cháy chỉ cứu được người khi nó ở nơi nhìn thấy được. Bình An làm cho bình đẹp đến mức không ai muốn cất đi nữa. Chiến dịch kêu gọi mỗi người lôi chiếc bình ra khỏi gầm cầu thang, đặt nó vào tầm mắt — và nếu chiếc bình hiện tại quá xấu để trưng, Bình An có áo cho nó.</p>
+ <div class="g3">
+  <div class="card"><h3>Key message</h3><p>Món decor duy nhất trong phòng biết cứu người.</p></div>
+  <div class="card"><h3>Tagline</h3><p>Đẹp để trưng. Sẵn để cứu.</p></div>
+  <div class="card"><h3>Hashtag &amp; key visual</h3><p>#ĐểRaĐừngCất — một góc phòng trọ đẹp như Pinterest, giữa các món decor là một chiếc Bình An, dòng chữ nhỏ: "tìm thấy nó trong 3 giây chưa?"</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="trien-khai"><div class="wrap">
+ <p class="kick">Implementation plan</p>
+ <h2>Năm giai đoạn, mỗi giai đoạn có một cổng phải qua.</h2>
+ <div class="tl">
+  <div class="ph y"><div><p class="when">12/2026 – 3/2027</p><h3>Giai đoạn 0 · Kiểm chứng</h3></div><div><ul style="margin:0;padding-left:18px"><li>Chốt đối tác OEM có giấy phép; xác nhận lộ trình giấy phép/kê khai cho model màu mới</li><li>Tra cứu và nộp đơn nhãn hiệu, kiểu dáng công nghiệp</li><li>3 mẫu skin prototype; test 30 người dùng lần đầu</li><li>Khảo sát 300 sinh viên + 200 phụ huynh; landing page + đặt trước</li></ul></div><div><p><b>Cổng go/no-go</b></p><p class="gate">≥500 đơn đặt trước có trả tiền · ≥95% người thử phun được trong 10 giây · văn bản xác nhận pháp lý của đối tác</p></div></div>
+  <div class="ph"><div><p class="when">4 – 6/2027</p><h3>Giai đoạn 1 · Ra mắt mềm</h3></div><div><ul style="margin:0;padding-left:18px"><li>MINI + 5 skin trên TikTok Shop, Shopee, website</li><li>Teaser "Bình nhà bạn đang ở đâu?"</li><li>Pop-up thử nghiệm ở 2 trường đại học Hà Nội</li><li>Mở Zalo OA và Care+</li></ul></div><div><p><b>Cổng</b></p><p class="gate">1.500 bình bán ra · tỷ lệ hoàn/đổi &lt;3% · đánh giá trung bình ≥4,7/5</p></div></div>
+  <div class="ph"><div><p class="when">7 – 10/2027</p><h3>Giai đoạn 2 · Bùng nổ</h3></div><div><ul style="margin:0;padding-left:18px"><li>Mùa nhập trọ (8–9): Hộp Nhập Trọ</li><li>Vu Lan (tháng 8): ra mắt CARE, Hộp Báo Hiếu</li><li>Pop-up "Phòng Trọ 30 Giây" ở 6 trường; Artist Drop</li><li>Đỉnh chiến dịch: Ngày toàn dân PCCC 4/10</li></ul></div><div><p><b>Cổng</b></p><p class="gate">Lũy kế 4.500 bình · 25% khách kích hoạt Care+ · 3.000 bài UGC #ĐểRaĐừngCất</p></div></div>
+  <div class="ph b"><div><p class="when">11/2027 – 2/2028</p><h3>Giai đoạn 3 · Giữ chân &amp; mở rộng</h3></div><div><ul style="margin:0;padding-left:18px"><li>Tết Mậu Thân (cuối 1/2028): "Gửi Bình An về nhà"</li><li>Ra mắt HOME và GO; Hộp Tân Gia</li><li>Mở TP.HCM; CRM Care+ nhắc kiểm tra 6 tháng</li></ul></div><div><p><b>Cổng</b></p><p class="gate">Lũy kế 6.000 bình + 10.000 skin trong 12 tháng · 15% khách mua lần hai</p></div></div>
+  <div class="ph b"><div><p class="when">Từ 3/2028</p><h3>Giai đoạn 4 · B2B</h3></div><div><ul style="margin:0;padding-left:18px"><li>Thí điểm "Trọ Bình An" với 50 chủ trọ</li><li>Café, homestay, coworking: bình theo màu thương hiệu</li><li>Quà tặng doanh nghiệp; đàm phán với một công ty bảo hiểm</li></ul></div><div><p><b>Cổng</b></p><p class="gate">10 khách B2B trả tiền · doanh thu B2B ≥20% tổng doanh thu quý</p></div></div>
+ </div>
+ <p class="src">Mọi con số mục tiêu là đề xuất để thảo luận, cần CFO và kết quả giai đoạn 0 kiểm chứng.</p>
+</div></section>
+
+<section class="band tintb" id="imc"><div class="wrap">
+ <p class="kick">IMC activation</p>
+ <h2>Nhìn thấy, chạm vào, giữ lại.</h2>
+ <div class="g3">
+  <div class="card"><p class="pill">Phase 1 · Nhìn thấy · 4–6/2027</p><h3>"Bình nhà bạn đang ở đâu?"</h3><ul><li>UGC challenge: quay 10 giây đi tìm bình chữa cháy trong nhà, ai mất quá 10 giây là thua — #ĐểRaĐừngCất.</li><li>Room tour với KOC decor: cả clip là góc phòng đẹp, cuối clip mới lộ ra một món là bình chữa cháy.</li><li>Seeding trên các group phòng trọ, tìm phòng ở Hà Nội.</li></ul></div>
+  <div class="card"><p class="pill">Phase 2 · Chạm vào · 7–10/2027</p><h3>"Phòng Trọ 30 Giây"</h3><ul><li>Pop-up ở 6 trường: một phòng trọ dựng lại, khói sân khấu an toàn; người chơi phải tìm và phun bình tập trong 30 giây. Mời lực lượng PCCC, Đoàn trường hướng dẫn kỹ năng.</li><li>Mùa nhập trọ: Hộp Nhập Trọ, ưu đãi tân sinh viên.</li><li>Vu Lan: "Báo hiếu bằng sự bình an" — Hộp CARE cho bố mẹ, ông bà.</li><li>Artist Drop: 3 họa sĩ Việt, skin giới hạn, blind-box.</li><li>4/10: livestream "Lớp học 30 giây" với chuyên gia PCCC; mỗi đơn hàng trong ngày, Bình An tặng 1 bình cho một điểm chữa cháy công cộng ở khu trọ.</li></ul></div>
+  <div class="card"><p class="pill">Phase 3 · Giữ lại · 11/2027–2/2028</p><h3>"Gửi Bình An về nhà"</h3><ul><li>Tết: con cái gửi Hộp Báo Hiếu về quê; nhắc chuyện an toàn dịp Tết bằng số liệu thật (153 vụ cháy trong 9 ngày Tết 2025).</li><li>Care+: Zalo nhắc kiểm tra 6 tháng; "Ngày đổi áo" đổi skin cũ lấy ưu đãi.</li><li>Cộng đồng "Hội Để Ra": gallery phòng đẹp có Bình An, bình chọn mỗi tháng.</li></ul></div>
+ </div>
+ <div class="tw"><table class="stack">
+  <thead><tr><th>Điểm chạm</th><th>Paid</th><th>Earned</th><th>Shared</th><th>Owned</th></tr></thead>
+  <tbody>
+   <tr><td><b>Kênh</b></td><td>TikTok/Meta ads, affiliate KOC trên TikTok Shop, Shopee ads</td><td>Báo chí đời sống – giáo dục, đồng tổ chức với lực lượng PCCC, Đoàn trường</td><td>Challenge #ĐểRaĐừngCất, Threads, group phòng trọ</td><td>Website, Zalo OA, kênh TikTok, QR trên hộp, Care+</td></tr>
+   <tr><td><b>Vai trò</b></td><td>Đẩy chuyển đổi trong mùa cao điểm</td><td>Tạo niềm tin: "đây là bình thật, có giấy phép"</td><td>Lan truyền ý tưởng "để ra"</td><td>Giữ khách cả vòng đời bình</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band" id="kpi"><div class="wrap">
+ <p class="kick">KPI &amp; budget</p>
+ <h2>1,2 tỷ đồng cho 11 tháng, dồn vào nội dung và trải nghiệm.</h2>
+ <div class="g2">
+  <div class="card"><h3>Phân bổ ngân sách IMC đề xuất (4/2027–2/2028)</h3>
+   <div class="row"><span class="lab">Nội dung &amp; KOL/KOC</span><div class="bar"><i style="width:100%"></i></div><span class="v">360 triệu · 30%</span></div>
+   <div class="row"><span class="lab">Quảng cáo chuyển đổi</span><div class="bar"><i style="width:83.3%"></i></div><span class="v">300 triệu · 25%</span></div>
+   <div class="row"><span class="lab">Pop-up "Phòng Trọ 30 Giây"</span><div class="bar"><i style="width:66.7%"></i></div><span class="v">240 triệu · 20%</span></div>
+   <div class="row"><span class="lab">Artist collab &amp; drop</span><div class="bar"><i style="width:33.3%"></i></div><span class="v">120 triệu · 10%</span></div>
+   <div class="row"><span class="lab">PR &amp; hợp tác PCCC</span><div class="bar"><i style="width:26.7%"></i></div><span class="v">96 triệu · 8%</span></div>
+   <div class="row"><span class="lab">CRM, Zalo OA, Care+</span><div class="bar"><i style="width:23.3%"></i></div><span class="v">84 triệu · 7%</span></div>
+   <p class="src">Chưa gồm chi phí OEM, khuôn áo, giấy phép, tồn kho — chờ báo giá đối tác ở giai đoạn 0.</p>
+  </div>
+  <div class="card"><h3>Giá giả định để test</h3>
+   <div class="tw" style="margin-top:8px"><table><thead><tr><th>Sản phẩm</th><th>Giá</th></tr></thead><tbody>
+    <tr><td>Skin lẻ / blind-box skin</td><td class="n">129.000 / 149.000 đ</td></tr>
+    <tr><td>Bình An MINI 1 kg + 1 skin + giá dán</td><td class="n">349.000 đ</td></tr>
+    <tr><td>Bình An CARE + chăn chữa cháy</td><td class="n">490.000 đ</td></tr>
+    <tr><td>Hộp Nhập Trọ (MINI + chăn + đèn pin + thẻ thoát hiểm)</td><td class="n">590.000 đ</td></tr>
+    <tr><td>Bình An HOME 2 kg + giá gỗ</td><td class="n">690.000 đ</td></tr>
+    <tr><td>Care+ (năm thứ 2 trở đi)</td><td class="n">99.000 đ/năm</td></tr>
+   </tbody></table></div>
+   <p class="src">Mốc tham chiếu: bình đỏ 1–8 kg online 70.000–250.000 đ; bình design ở Nhật ¥8.000–12.000. Giá chốt sau khảo sát giá và tính biên lợi nhuận.</p></div>
+ </div>
+ <div class="tw"><table class="stack">
+  <thead><tr><th>Nhóm KPI</th><th>Phase 1 · Nhìn thấy</th><th>Phase 2 · Chạm vào</th><th>Phase 3 · Giữ lại</th></tr></thead>
+  <tbody>
+   <tr><td><b>Nhận biết</b></td><td>5 triệu lượt xem video</td><td>15 triệu lượt xem lũy kế; 30 bài báo</td><td>20 triệu lượt xem lũy kế</td></tr>
+   <tr><td><b>Tương tác</b></td><td>500 bài UGC</td><td>3.000 bài UGC; 6.000 người chơi pop-up</td><td>1.000 thành viên "Hội Để Ra"</td></tr>
+   <tr><td><b>Chuyển đổi</b></td><td>1.500 bình</td><td>Lũy kế 4.500 bình</td><td>Lũy kế 6.000 bình + 10.000 skin</td></tr>
+   <tr><td><b>Giữ chân</b></td><td>Đánh giá ≥4,7/5</td><td>25% kích hoạt Care+</td><td>15% mua lần hai; 60% mở tin nhắc kiểm tra</td></tr>
+   <tr><td><b>An toàn</b></td><td>≥95% người thử phun được trong 10 giây</td><td>6.000 người được hướng dẫn thực hành</td><td>0 sự cố do thiết kế áo</td></tr>
+  </tbody></table></div>
+ <p class="src">Mục tiêu đề xuất, chưa có dữ liệu thị trường để kiểm chứng; điều chỉnh sau giai đoạn 0.</p>
+</div></section>
+
+<section class="band ink" id="phong-ban"><div class="wrap">
+ <p class="kick">Cơ cấu phòng ban</p>
+ <h2>Tám phòng ban, bắt đầu với chín người.</h2>
+ <div class="card ceo"><h3 style="color:var(--redt)">Ban điều hành (Founder/CEO)</h3><p>Chiến lược, gọi vốn, đàm phán OEM và đối tác lớn, chốt cổng go/no-go. KPI: đạt cổng từng giai đoạn, dòng tiền dương theo kế hoạch.</p><p class="hc">GĐ 0–1: 1 người · GĐ 2+: 1 + trợ lý</p></div>
+ <div class="org">
+  <div class="card"><h3>Product &amp; Design Lab</h3><p>Thiết kế áo, giá treo, bao bì; collab họa sĩ; test người dùng. KPI: 2 drop/quý, 100% mẫu qua test 10 giây.</p><p class="hc">1 → 3 người</p></div>
+  <div class="card"><h3>Pháp chế – Chất lượng</h3><p>Hồ sơ giấy phép/kê khai cùng OEM, nhãn, QC từng lô, nhãn hiệu &amp; kiểu dáng công nghiệp. KPI: 0 vi phạm, 100% lô đạt QC.</p><p class="hc">1 (bán thời gian) → 2 người</p></div>
+  <div class="card"><h3>Chuỗi cung ứng &amp; Vận hành</h3><p>OEM, vật liệu, kho, đóng hộp, giao hàng, thu đổi bình. KPI: giao đúng hạn ≥97%, tồn kho ≤60 ngày.</p><p class="hc">1 → 3 người</p></div>
+  <div class="card"><h3>Marketing &amp; Brand</h3><p>Thương hiệu, nội dung, KOL/KOC, quảng cáo, cộng đồng, sự kiện pop-up. KPI: chỉ tiêu nhận biết, UGC, chi phí/đơn.</p><p class="hc">2 → 5 người</p></div>
+  <div class="card"><h3>Kinh doanh</h3><p>E-commerce B2C (TikTok Shop, Shopee, website); từ GĐ 4 thêm Key Account B2B. KPI: doanh số, tỷ lệ chuyển đổi, số khách B2B.</p><p class="hc">1 → 4 người</p></div>
+  <div class="card"><h3>Chăm sóc khách &amp; Care+</h3><p>Hướng dẫn sử dụng, nhắc kiểm tra, bảo hành, đổi bình. KPI: phản hồi &lt;2 giờ, tỷ lệ kích hoạt Care+.</p><p class="hc">1 → 3 người</p></div>
+  <div class="card"><h3>Tài chính – Nhân sự – Hành chính</h3><p>Kế toán, dòng tiền, giá vốn, tuyển dụng. KPI: báo cáo tháng đúng hạn, biên lợi nhuận gộp theo kế hoạch.</p><p class="hc">1 (thuê ngoài) → 2 người</p></div>
+  <div class="card hr"><h3 style="color:#fff">Cách phối hợp</h3><p>Họp sản phẩm hằng tuần gồm Design, Pháp chế, Vận hành, Marketing: không mẫu nào lên kệ khi Pháp chế chưa ký.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="tuong-lai"><div class="wrap">
+ <p class="kick">Định hướng phát triển</p>
+ <h2>Từ một chiếc bình đẹp đến thương hiệu an toàn tại gia.</h2>
+ <div class="g3">
+  <div class="card"><h3>B2B — bước tiếp theo khi B2C thành công</h3><ul><li><b>Trọ Bình An:</b> gói trang bị + Care+ cho từng phòng, nhãn chứng nhận dùng trong tin đăng cho thuê.</li><li><b>Café, homestay, coworking:</b> bình theo màu thương hiệu, hợp nội thất.</li><li><b>Quà tặng doanh nghiệp:</b> Tết, kỷ niệm thành lập, chương trình an toàn cho nhân viên.</li><li><b>Chủ đầu tư bất động sản:</b> bộ an toàn trong hộp bàn giao nhà.</li><li><b>Bảo hiểm:</b> tặng kèm hợp đồng bảo hiểm nhà, theo tiền lệ Firevase.</li><li><b>Đại lý ô tô, xe điện:</b> phụ kiện GO bán kèm xe.</li><li><b>Trường đại học, KTX:</b> trang bị + huấn luyện.</li></ul></div>
+  <div class="card"><h3>Mở rộng sản phẩm</h3><ul><li>Chăn chữa cháy dạng tranh treo tường</li><li>Mặt nạ thoát hiểm, đèn pin, còi trong bộ kit</li><li>Đầu báo khói hợp tác với hãng có chứng nhận</li><li>License nhân vật Bình An, sau đó collab IP có bản quyền</li><li>App/QR quản lý vòng đời nhiều bình cho gia đình, chủ trọ</li><li>Xuất khẩu ASEAN khi đạt chứng nhận tại từng nước</li></ul></div>
+  <div class="card hl"><h3>Đường lối</h3><ul><li><b>An toàn trước, đẹp sau.</b> Không bán mẫu nào chưa qua pháp chế và test 10 giây.</li><li><b>Không đổi lõi, chỉ đổi áo.</b></li><li><b>Vòng đời là sản phẩm.</b> Doanh thu lặp lại từ Care+, đổi bình, skin mới.</li><li><b>Một thị trường mỗi lần.</b> Hà Nội → TP.HCM → B2B.</li><li><b>Thương hiệu là hào chắn.</b> Nhân vật riêng, kiểu dáng đăng ký, cộng đồng.</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band tintb" id="hoi-dong"><div class="wrap">
+ <p class="kick">Thẩm định của hội đồng founder-board</p>
+ <h2>Ba phiếu "đầu tư có điều kiện" — điều kiện đã được đưa vào kế hoạch.</h2>
+ <div class="vote">
+  <div class="card"><p class="score">4/10</p><h3>Lăng kính Offers · FUND IF</h3><p>Rủi ro lớn nhất: người mua có tin nó dập được lửa và hợp pháp không; nỗi đau của sinh viên còn yếu vì tòa trọ đã có bình chung.</p></div>
+  <div class="card"><p class="score">4/10</p><h3>Lăng kính Monopoly · FUND IF</h3><p>Rủi ro lớn nhất: dễ bị sao chép trong 6 tháng vì lõi bình là của người khác; hào chắn duy nhất là thương hiệu, kiểu dáng, nhân vật riêng.</p></div>
+  <div class="card"><p class="score">5/10</p><h3>Lăng kính Product · FUND IF</h3><p>Điểm mạnh: "đẹp nên để chỗ dễ thấy = an toàn hơn". Rủi ro: dáng biến hình (búp bê, đồng hồ) làm người khác không nhận ra bình lúc hoảng loạn.</p></div>
+ </div>
+ <ul class="chk">
+  <li><span class="st ok">Đã đưa vào</span><span>Decor là áo/màu/giá treo trên bình có giấy phép; giữ dáng nhận diện, chốt, vòi, đồng hồ — luật thiết kế 1–4.</span></li>
+  <li><span class="st ok">Đã đưa vào</span><span>Loại mẫu làm người dùng lần đầu lúng túng — test 10 giây, cổng giai đoạn 0.</span></li>
+  <li><span class="st ok">Đã đưa vào</span><span>Một thị trường đầu tiên (Gen Z ở trọ Hà Nội), người trả tiền là bố mẹ; các nhóm khác thành giai đoạn sau.</span></li>
+  <li><span class="st ok">Đã đưa vào</span><span>Nhân vật tự sáng tạo; đăng ký nhãn hiệu, kiểu dáng công nghiệp.</span></li>
+  <li><span class="st ok">Đã đưa vào</span><span>Thương hiệu tự lo vòng đời: Care+, nhắc hạn, đổi bình.</span></li>
+  <li><span class="st ok">Đã kiểm tra</span><span>Nghiên cứu đối thủ: chưa tìm thấy ai bán bình chữa cháy decor ở Việt Nam (chưa rà trực tiếp Shopee, TikTok Shop).</span></li>
+  <li><span class="st go">Cần làm</span><span>Văn bản xác nhận của đơn vị giữ giấy phép rằng model màu mới lưu thông được; đọc điều khoản màu của TCVN 7026:2025.</span></li>
+  <li><span class="st go">Cần làm</span><span>Khảo sát giá và ý định mua; CFO tính giá vốn, biên lợi nhuận, điểm hòa vốn; pre-sale 500 đơn.</span></li>
+ </ul>
+ <p class="src">Các lăng kính là bản tóm tắt khung lý thuyết đã xuất bản, không đại diện cho quan điểm của tác giả nào.</p>
+</div></section>
+
+<section class="band" id="nguon"><div class="wrap">
+ <p class="kick">Nguồn tham khảo</p>
+ <h2>Số liệu dẫn từ cơ quan nhà nước trước, nguồn thương mại được ghi rõ.</h2>
+ <ul class="srcs">
+  <li><a href="https://daibieunhandan.vn/luc-luong-canh-sat-phong-chay-chua-chay-va-cuu-nan-cuu-ho-tong-ket-cong-tac-nam-2025-10400857.html">Báo Đại biểu Nhân dân (17/12/2025) — C07 tổng kết 2025: 3.060 vụ cháy, &gt;91% hộ có bình</a></li>
+  <li><a href="https://baophapluat.vn/nam-2023-toan-quoc-xay-ra-3440-vu-chay-post501102.html">Báo Pháp luật VN (5/1/2024) — C07: năm 2023 có 3.440 vụ cháy</a></li>
+  <li><a href="https://www.sggp.org.vn/gan-43000-nha-tro-nha-nhieu-can-ho-hon-32000-nha-o-ket-hop-san-xuat-kinh-doanh-co-nguy-co-chay-no-cao-post764076.html">SGGP (17/10/2024) — báo cáo Chính phủ: 41,8% vụ cháy tại nhà ở; 42.813 nhà trọ còn vi phạm</a></li>
+  <li><a href="https://daibieunhandan.vn/moi-ho-gia-dinh-chu-dong-nang-cao-kien-thuc-ve-phong-chay-chua-chay-10387018.html">Báo Đại biểu Nhân dân (17/9/2025) — cháy nhà ở chủ yếu ban đêm</a></li>
+  <li><a href="https://tuoitre.vn/cong-bo-nguyen-nhan-vu-chay-chung-cu-mini-lam-56-nguoi-chet-tai-ha-noi-20230920093716308.htm">Tuổi Trẻ (20/9/2023) — nguyên nhân vụ cháy chung cư mini Khương Hạ</a></li>
+  <li><a href="https://nguoiquansat.vn/giam-doc-cong-an-ha-noi-nhieu-gia-dinh-an-chang-du-sao-tinh-mua-binh-chua-chay-141259.html">Người Quan Sát (4/7/2024) — Giám đốc Công an Hà Nội về việc mua bình</a></li>
+  <li><a href="https://plo.vn/ha-noi-dung-hoat-dong-gan-16500-nha-tro-de-khac-phuc-vi-pham-post799672.html">PLO (2024) — Hà Nội dừng hoạt động gần 16.500 nhà trọ</a></li>
+  <li><a href="https://lsvn.vn/chay-no-trong-dip-tet-nguyen-dan-at-ty-giam-manh-ve-so-vu-va-thiet-hai-a153344.html">LSVN (2025) — cháy nổ dịp Tết Ất Tỵ</a></li>
+  <li><a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/347_2026_nd-cp_08092026_7-signed.signed.pdf">Cổng Chính phủ — Nghị định 347/2026/NĐ-CP</a></li>
+  <li><a href="https://luatvietan.vn/tang-muc-phat-ve-phong-chay-chua-chay-ap-dung-tu-1-7-2025.html">Mức phạt PCCC từ 1/7/2025 (tóm tắt, không chính thức)</a></li>
+  <li><a href="https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2025/01/thong-cao-bao-chi-ket-qua-dieu-tra-dan-so-va-nha-o-giua-ky-nam-2024/">Cục Thống kê — Điều tra dân số và nhà ở giữa kỳ 2024</a></li>
+  <li><a href="https://tuoitre.vn/viet-nam-buoc-vao-thoi-ky-dan-so-gia-trong-it-nam-toi-20260126171300799.htm">Tuổi Trẻ (27/1/2026) — Việt Nam bước vào thời kỳ dân số già</a></li>
+  <li><a href="https://www.eria.org/uploads/media/Books/2020-Ageing-and-Health-VietNam/8_Chapter-3-Vietnamese-Older-Persons.pdf">ERIA (2020) — Ageing and Health in Viet Nam, chương 3</a></li>
+  <li><a href="https://giaoduc.net.vn/ban-in/post263116.gd">giaoduc.net.vn (2026) — quy mô sinh viên đại học</a></li>
+  <li><a href="https://vjol.info.vn/VSS/en/article/view/120914">VJOL (2025) — khảo sát kỹ năng PCCC của sinh viên Hà Nội</a></li>
+  <li><a href="https://vietbao.vn/gan-625-000-o-to-dang-ky-moi-nam-2025-578020.html">Vietbao dẫn VOV (31/12/2025) — ô tô đăng ký mới năm 2025</a></li>
+  <li><a href="https://www.sggp.org.vn/dam-bao-an-toan-thiet-bi-pccc-post836038.html">SGGP (30/1/2026) — giá và chất lượng thiết bị PCCC bán online</a></li>
+  <li><a href="https://nhandan.vn/nhu-cau-mua-thiet-bi-phong-chay-chua-chay-tang-cao-post773254.html">Nhân Dân (19/9/2023) — nhu cầu mua thiết bị PCCC tăng cao</a></li>
+  <li><a href="https://nguoiquansat.vn/nhan-von-dau-tu-tu-shark-binh-pisafe-muon-tro-thanh-ung-dung-quoc-dan-95197.html">Người Quan Sát — PiSafe nhận vốn Shark Tank</a></li>
+  <li><a href="https://www.kenresearch.com/vietnam-fire-safety-equipment-market">Ken Research (1/2026) — Vietnam Fire Safety Equipment Market (báo cáo thương mại)</a></li>
+  <li><a href="https://e.vnexpress.net/news/business/companies/vietnamese-spend-big-on-limited-art-toy-labubu-4779257.html">VnExpress International (9/8/2024) — doanh số Labubu tại Việt Nam</a></li>
+  <li><a href="https://assets.publishing.service.gov.uk/media/5b45c43ae5274a3764524d8f/Fire_and_Fire_Safety.pdf">English Housing Survey 2016–17: Fire and Fire Safety (MHCLG)</a></li>
+  <li><a href="https://article.images.consumerreports.org/prod/content/dam/surveys/Consumer_Reports_Fire_Safety_Survey_March_2021.pdf">Consumer Reports Fire Safety Survey (3/2021)</a></li>
+  <li><a href="https://www.fdma.go.jp/publication/hakusho/r7/chapter1/section1/para1/69225.html">FDMA — Sách trắng phòng cháy 2025 (Nhật Bản)</a></li>
+  <li><a href="https://www.usfa.fema.gov/statistics/deaths-injuries/older-adults.html">USFA — Fire risk to older adults</a></li>
+  <li><a href="https://www.metroseoul.co.kr/article/20240310500049">Metro Seoul (10/3/2024) — dữ liệu Sở PCCC Gyeonggi</a></li>
+  <li><a href="https://www.gminsights.com/industry-analysis/fire-extinguisher-market/market-size">Global Market Insights — Fire Extinguisher Market (báo cáo thương mại)</a></li>
+  <li><a href="https://kyodonewsprwire.jp/release/201402128168">Kyodo News PR Wire (2/2014) — bình Hello Kitty của Hatsuta</a></li>
+  <li><a href="https://resemom.jp/release/prtimes/20220524/82716.html">Resemom / PR TIMES (5/2022) — Hatsuta CREATORS' MODEL</a></li>
+  <li><a href="https://spoon-tamago.com/maffs-design-friendly-fire-extinguisher/">Spoon &amp; Tamago (11/2019) — +maffs</a></li>
+  <li><a href="https://www.fdma.go.jp/relocation/html/life/yobou_contents/fire_extinguisher/index.html">FDMA — hướng dẫn về bình chữa cháy gia dụng</a></li>
+  <li><a href="https://trendset.de/en/aussteller/solstickan-tradingbox-ab/solstickan/design-feierloescher-und-loeschdecken/">Trendset — Solstickan design extinguishers</a></li>
+  <li><a href="https://www.venturesquare.net/934722/">Venture Square (8/2024) — SafeLife</a></li>
+  <li><a href="https://heb.com/product-detail/first-alert-tundra-fire-extinguisher/1370370">H-E-B — First Alert Tundra</a></li>
+  <li><a href="https://www.safetyandhealthmagazine.com/articles/25267-stop-using-these-fire-extinguishing-balls-consumer-safety-agency-says">Safety+Health — CPSC cảnh báo Elide Fire Ball</a></li>
+ </ul>
+ <p class="src">Báo cáo nghiên cứu đầy đủ (kèm mọi số liệu, mâu thuẫn giữa các nguồn và các khoảng trống dữ liệu) được gửi kèm proposal này.</p>
+</div></section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <p><b>Bình An — proposal ý tưởng kinh doanh, bản 11/2026.</b> "Bình An" là tên làm việc, cần tra cứu nhãn hiệu trước khi sử dụng. Các bản vẽ sản phẩm là concept gốc của dự án, không phải sản phẩm thật.</p>
+  <p>Dự án đang tìm: đối tác sản xuất bình chữa cháy có giấy phép lưu thông, họa sĩ minh họa Việt Nam cho Artist Drop, và vốn hạt giống cho giai đoạn kiểm chứng. Liên hệ người trình bày proposal này.</p>
+  <p><a href="#top" style="color:#FFD27A">Về đầu trang</a></p>
+ </div>
+</footer>
+
+<script>
+{
+const S={
+ mecha:{c:['#8A96FF','#3446FF','#1A2296']},
+ dolly:{c:['#FFD3E6','#FF9CC7','#DE6A9C']},
+ racer:{c:['#FFE58F','#FFC233','#D69500']},
+ luxe:{c:['#FFFFFF','#F2E6D2','#CDB997']},
+ tick:{c:['#4A4A4A','#1D1D1D','#050505']},
+ home:{c:['#CFE0CC','#9DB89A','#6C8D69']},
+ care:{c:['#E3DAFF','#B7A6FF','#8670EE']},
+ go:{c:['#6A707A','#3B3F46','#1A1C20']}
+};
+const chainPts=()=>{let o='';for(let i=0;i<=16;i++){const t=i/16,x=(1-t)**2*124+2*(1-t)*t*204+t**2*156,y=(1-t)**2*92+2*(1-t)*t*150+t**2*244;o+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="3.6" fill="none" stroke="#C9A227" stroke-width="2.6"/>`}return o};
+const D={
+ mecha:()=>`<path d="M44 168 L24 156 L27 206 L44 200Z" fill="#C9D0FF"/><path d="M156 168 L176 156 L173 206 L156 200Z" fill="#C9D0FF"/><path d="M60 146 L140 146 L131 172 L69 172Z" fill="#0B0F3A"/><rect x="77" y="155" width="46" height="8" rx="4" fill="#7CF7FF"/><circle cx="58" cy="196" r="4" fill="#C9D0FF"/><circle cx="142" cy="196" r="4" fill="#C9D0FF"/><rect x="54" y="308" width="92" height="64" rx="16" fill="none" stroke="#C9D0FF" stroke-width="3"/><path d="M70 340 H130 M100 312 V370" stroke="#C9D0FF" stroke-width="3"/>`,
+ dolly:()=>`<path d="M46 300 Q100 288 154 300 L178 392 Q100 414 22 392Z" fill="#FFF1F7" stroke="#DE6A9C" stroke-width="2.5"/><path d="M60 304 L44 396 M80 300 L72 402 M100 298 L100 404 M120 300 L128 402 M140 304 L156 396" stroke="#F4B5CF" stroke-width="2"/><path d="M100 130 L68 114 L70 148Z M100 130 L132 114 L130 148Z" fill="#E8341C"/><circle cx="100" cy="130" r="8" fill="#B8200F"/><path d="M62 190 c-6-8 6-14 8-4 c2-10 14-4 8 4 l-8 8z M128 196 c-6-8 6-14 8-4 c2-10 14-4 8 4 l-8 8z" fill="#fff" opacity=".85"/>`,
+ racer:()=>`<rect x="90" y="120" width="7" height="278" fill="#111"/><rect x="103" y="120" width="7" height="278" fill="#111"/><circle cx="100" cy="336" r="23" fill="#fff" stroke="#111" stroke-width="4"/><text x="100" y="345" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="25" fill="#111">07</text><rect x="26" y="382" width="148" height="18" rx="9" fill="#111"/><circle cx="54" cy="402" r="15" fill="#222" stroke="#BDBDBD" stroke-width="5"/><circle cx="146" cy="402" r="15" fill="#222" stroke="#BDBDBD" stroke-width="5"/>`,
+ luxe:()=>`<path d="M50 168 C84 196 70 236 112 262 M152 204 C122 246 142 300 98 344 M56 330 C88 352 122 362 150 392" stroke="#B5A386" stroke-width="1.6" fill="none" opacity=".8"/><rect x="44" y="150" width="112" height="9" fill="#C9A227"/><rect x="44" y="374" width="112" height="7" fill="#C9A227"/>${chainPts()}`,
+ tick:()=>`<rect x="40" y="248" width="120" height="44" fill="#8A4B2A"/><path d="M40 254 H160 M40 286 H160" stroke="#E2B48C" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="150" y="252" width="18" height="36" rx="4" fill="none" stroke="#E0E0E0" stroke-width="4"/><rect x="40" y="150" width="120" height="8" fill="#C9A227"/>`,
+ home:()=>``,
+ care:()=>`<rect x="44" y="160" width="112" height="13" fill="#C8FF5A"/><rect x="44" y="352" width="112" height="13" fill="#C8FF5A"/>`,
+ go:()=>`<rect x="40" y="168" width="120" height="16" fill="#111"/><rect x="40" y="346" width="120" height="16" fill="#111"/><rect x="92" y="164" width="18" height="24" rx="3" fill="#C9C9C9"/><rect x="92" y="342" width="18" height="24" rx="3" fill="#C9C9C9"/>`
+};
+const back={home:`<rect x="14" y="112" width="172" height="282" rx="24" fill="#D9B68C"/><path d="M30 150 C70 160 120 140 170 152 M30 250 C80 262 120 240 170 256 M30 350 C80 360 130 340 170 352" stroke="#B88B5E" stroke-width="2" fill="none"/><rect x="6" y="394" width="188" height="16" rx="5" fill="#A8723F"/><path d="M168 112 c-4-26 10-40 22-44 c-2 16-8 30-22 44z M170 112 c8-20 26-26 34-24 c-8 12-18 20-34 24z" fill="#5E8F4E"/>`};
+const big={tick:1,care:1};
+const bottle=(k,u)=>{const s=S[k],g='g'+u,r=big[k]?17:13;
+ return `<defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="${s.c[0]}"/><stop offset=".5" stop-color="${s.c[1]}"/><stop offset="1" stop-color="${s.c[2]}"/></linearGradient></defs>
+ <ellipse cx="100" cy="414" rx="78" ry="10" fill="#000" opacity=".22"/>${back[k]||''}
+ <path d="M76 92 C30 104 20 152 30 214" stroke="#1B1B1B" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="21" y="208" width="18" height="32" rx="5" fill="#1B1B1B"/>
+ <rect x="44" y="118" width="112" height="282" rx="46" fill="url(#${g})"/>
+ <rect x="56" y="140" width="10" height="236" rx="5" fill="#fff" opacity=".28"/>
+ ${D[k]()}
+ <rect x="70" y="210" width="60" height="84" rx="7" fill="#fff" opacity=".96"/><rect x="76" y="217" width="48" height="8" rx="2" fill="#E8341C"/><rect x="76" y="231" width="12" height="12" rx="2" fill="#1B0F0B"/><rect x="94" y="231" width="12" height="12" rx="2" fill="#1B0F0B"/><rect x="112" y="231" width="12" height="12" rx="2" fill="#1B0F0B"/><rect x="76" y="250" width="48" height="4" rx="2" fill="#9A8A82"/><rect x="76" y="259" width="40" height="4" rx="2" fill="#9A8A82"/><rect x="76" y="272" width="10" height="14" rx="2" fill="#2433E6"/><rect x="90" y="272" width="10" height="14" rx="2" fill="#E8341C"/><rect x="104" y="272" width="10" height="14" rx="2" fill="#FFC233"/>
+ <rect x="80" y="98" width="40" height="26" rx="5" fill="#2B2B2B"/>
+ <rect x="78" y="112" width="44" height="7" rx="3" fill="#C8FF5A"/>
+ <rect x="72" y="78" width="56" height="22" rx="7" fill="#3A3A3A"/>
+ <path d="M104 80 L176 60 Q183 59 182 66 L179 71 L108 92Z" fill="#4A4A4A"/>
+ <path d="M104 96 L170 100 Q177 101 175 108 L104 107Z" fill="${k==='care'?'#FF8A3D':'#2E2E2E'}"/>
+ <line x1="120" y1="85" x2="134" y2="93" stroke="#CFCFCF" stroke-width="3"/><circle cx="139" cy="96" r="7" fill="none" stroke="#FFC233" stroke-width="3.5"/>
+ <circle cx="86" cy="70" r="${r}" fill="#fff" stroke="${big[k]?'#C9A227':'#222'}" stroke-width="${big[k]?5:3}"/><path d="M${86-r+5} 72 A${r-5} ${r-5} 0 0 1 ${86+r-5} 72" stroke="#1FAE5B" stroke-width="3" fill="none"/><line x1="86" y1="70" x2="${86+r*.45}" y2="${70-r*.45}" stroke="#D00" stroke-width="2"/>`};
+const st=document.getElementById('lineup');
+if(st){const ks=['mecha','dolly','racer','luxe','tick'];
+ let o=`<ellipse cx="550" cy="448" rx="560" ry="26" fill="#fff" opacity=".12"/>`;
+ ks.forEach((k,i)=>{o+=`<path d="M${i*220+110} -20 L${i*220+20} 440 L${i*220+200} 440Z" fill="#fff" opacity=".06"/>`});
+ ks.forEach((k,i)=>{o+=`<g transform="translate(${i*220+10},18)"><g class="bob" style="animation-delay:${(i*.5).toFixed(1)}s">${bottle(k,'h'+i)}</g></g>`});
+ st.innerHTML=o;}
+const P=[
+ ['mecha','MINI MECHA','Fan anime, game, mô hình','Robot giáp xanh cobalt do Bình An tự sáng tạo, mắt dạ quang, vây vai. Siêu nhân của riêng căn phòng.','349.000 đ'],
+ ['dolly','MINI DOLLY','Gu coquette, pastel','Áo váy vải xếp ly, nơ đỏ trên cổ bình; váy dừng dưới nhãn hướng dẫn. Búp bê nhưng vẫn là bình.','349.000 đ'],
+ ['racer','MINI RACER','Mê xe, thể thao','Vàng đua sọc đen, số 07, đế giá hình xe có bánh. Đặt trên bàn học như một mô hình.','349.000 đ'],
+ ['luxe','MINI LUXE','Quiet luxury, old money','Vân đá kem, viền vàng kim, quai xích vàng để treo. Luxury mà không cần logo hãng nào.','449.000 đ'],
+ ['tick','MINI TICK','Người thích đồng hồ, tối giản','Thân đen, đai da nâu như dây đồng hồ, đồng hồ áp suất viền vàng như mặt đồng hồ đeo tay.','449.000 đ'],
+ ['home','HOME','Gia đình trung niên','Xanh sage nhám trên giá gỗ kiêm kệ cây. Cũng có màu cát và đất nung, hợp nội thất Japandi.','690.000 đ'],
+ ['care','CARE','Bố mẹ, ông bà (con cái mua tặng)','Tím oải hương, hai vòng dạ quang, tay cầm cao su cam to, đồng hồ lớn. Đặt cạnh bếp, cạnh bàn thờ.','490.000 đ'],
+ ['go','GO','Chủ xe ô tô','Xám than chì, hai đai khóa gá chắc dưới ghế hoặc trong cốp, không lăn khi xe phanh.','299.000 đ']
+];
+const pr=document.getElementById('prods');
+if(pr){pr.innerHTML=P.map((p,i)=>`<div class="card prod"><svg viewBox="0 0 210 430" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Bản vẽ ${p[1]}">${bottle(p[0],'p'+i)}</svg><h3 style="margin-top:12px">${p[1]}</h3><p class="pill">${p[2]}</p><p>${p[3]}</p><p class="price">${p[4]} · giả định</p></div>`).join('');}
+}
+</script>
+</body>
+</html>
